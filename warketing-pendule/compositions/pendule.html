@@ -1,0 +1,237 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Poppins", sans-serif;
+      --ink: #121216;
+      --violet: #5d4cf4;
+      --pink: #f2509b;
+      --shadow3d: 0 2px 0 rgba(18, 18, 22, 0.06), 6px 9px 10px rgba(18, 18, 22, 0.2),
+        16px 24px 28px rgba(18, 18, 22, 0.12);
+    }
+    #p-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(1100px 900px at 50% 42%, #f8f9fb 0%, rgba(248, 249, 251, 0) 70%),
+        radial-gradient(700px 600px at 100% 100%, rgba(150, 135, 255, 0.16) 0%, rgba(150, 135, 255, 0) 70%),
+        radial-gradient(600px 500px at 0% 0%, rgba(150, 135, 255, 0.1) 0%, rgba(150, 135, 255, 0) 70%),
+        #eaecf1;
+    }
+
+    /* Nom fixe en haut */
+    #p-header {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 470px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    #p-header img { height: 34px; width: auto; }
+    #p-brand {
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.22em;
+      color: var(--ink);
+    }
+
+    /* Couches de mots, plein cadre, découpées par la tige */
+    .p-layer {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 0 0, 0 0);
+    }
+    .p-word {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 820px;
+      transform: translateY(-50%);
+      text-align: center;
+      font-weight: 800;
+      font-size: 112px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-shadow: var(--shadow3d);
+      white-space: nowrap;
+    }
+    .p-ink { color: var(--ink); }
+    .p-violet { color: var(--violet); }
+    #p-sig-text { font-size: 104px; line-height: 1.02; }
+    #p-sig-text .p-dot { color: var(--pink); }
+
+    /* Pendule : pivot hors cadre en (540, -500) */
+    .p-rig { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .p-arm { position: absolute; left: 540px; top: -500px; width: 0; height: 0; }
+    .p-rod {
+      position: absolute;
+      left: -8px;
+      top: 0;
+      width: 16px;
+      height: 1556px;
+      border-radius: 8px;
+      background: #17171c;
+    }
+    .p-tile {
+      position: absolute;
+      left: -84px;
+      top: 1548px;
+      width: 168px;
+      height: 168px;
+      border-radius: 40px;
+      background: linear-gradient(160deg, #26262d 0%, #0d0d10 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .p-tile img { width: 112px; height: auto; }
+    #p-shadow-rig { opacity: 0.2; filter: blur(12px); }
+    #p-shadow-rig .p-rod, #p-shadow-rig .p-tile { background: #000; }
+    #p-shadow-rig .p-arm { left: 566px; top: -478px; }
+
+    #p-tagline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1290px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    /* Signature finale */
+    #p-logo-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 250px;
+      display: flex;
+      justify-content: center;
+    }
+    #p-logo {
+      width: 520px;
+      height: auto;
+      filter: drop-shadow(10px 16px 18px rgba(18, 18, 22, 0.18));
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="pendule"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"brand","type":"string","label":"Nom fixe","default":"WARKETING STUDIO"},
+      {"id":"word1","type":"string","label":"Mot 1","default":"CRÉATIVITÉ"},
+      {"id":"word2","type":"string","label":"Mot 2","default":"STRATÉGIE"},
+      {"id":"word3","type":"string","label":"Mot 3","default":"VISIBILITÉ"},
+      {"id":"word4","type":"string","label":"Mot 4","default":"IMPACT"},
+      {"id":"word5","type":"string","label":"Mot 5","default":"INNOVATION"},
+      {"id":"tagline","type":"string","label":"Ligne basse","default":"COMMUNICATION • MARKETING DIGITAL"}
+    ]'
+    data-layout-allow-overflow
+    data-layout-allow-overlap
+  >
+    <div id="p-bg"></div>
+
+    <div id="p-header" class="clip" data-start="0" data-duration="14">
+      <img src="assets/logo-mark-black.png" alt="" />
+      <span id="p-brand" data-var-text="brand">WARKETING STUDIO</span>
+    </div>
+
+    <div id="p-layer-1" class="p-layer"><div class="p-word p-ink" data-var-text="word1">CRÉATIVITÉ</div></div>
+    <div id="p-layer-2" class="p-layer"><div class="p-word p-violet" data-var-text="word2">STRATÉGIE</div></div>
+    <div id="p-layer-3" class="p-layer"><div class="p-word p-ink" data-var-text="word3">VISIBILITÉ</div></div>
+    <div id="p-layer-4" class="p-layer"><div class="p-word p-violet" data-var-text="word4">IMPACT</div></div>
+    <div id="p-layer-5" class="p-layer"><div class="p-word p-ink" data-var-text="word5">INNOVATION</div></div>
+    <div id="p-layer-6" class="p-layer">
+      <div id="p-sig-text" class="p-word p-ink">WE MAKE<br /><span class="p-violet">BRANDS MOVE</span><span class="p-dot">.</span></div>
+    </div>
+
+    <div id="p-tagline" data-var-text="tagline">COMMUNICATION • MARKETING DIGITAL</div>
+
+    <div id="p-logo-wrap"><img id="p-logo" src="assets/logo-full-black.png" alt="Warketing Studio" /></div>
+
+    <div id="p-shadow-rig" class="p-rig">
+      <div id="p-shadow-arm" class="p-arm"><div class="p-rod"></div><div class="p-tile"></div></div>
+    </div>
+    <div id="p-rig" class="p-rig">
+      <div id="p-arm" class="p-arm">
+        <div class="p-rod"></div>
+        <div class="p-tile"><img src="assets/logo-mark-white.png" alt="" /></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const W = 1080, H = 1920, PX = 540, PY = -500;
+      const T = 1.4;              // demi-période d'un passage (s)
+      const PH = 0.35 * T;        // la vidéo démarre au milieu du premier passage
+      const A = 17.25;            // amplitude (degrés)
+      const PASSES = 6;           // 5 mots + signature
+      const SETTLE_END = 2.2;     // durée de l'amorti après le dernier passage
+      const layers = [1, 2, 3, 4, 5, 6].map((i) => document.getElementById("p-layer-" + i));
+      const arm = document.getElementById("p-arm");
+      const shadowArm = document.getElementById("p-shadow-arm");
+      const HIDE = "polygon(0 0, 0 0, 0 0)";
+      const FULL = "polygon(-50px -200px, 1130px -200px, 1130px 2100px, -50px 2100px)";
+
+      function sides(thetaDeg) {
+        const k = Math.tan((thetaDeg * Math.PI) / 180);
+        const x0 = PX + (0 - PY) * k;
+        const x1 = PX + (H - PY) * k;
+        return {
+          left: `polygon(-400px 0px, ${x0}px 0px, ${x1}px ${H}px, -400px ${H}px)`,
+          right: `polygon(${x0}px 0px, ${W + 400}px 0px, ${W + 400}px ${H}px, ${x1}px ${H}px)`,
+        };
+      }
+
+      function render(t) {
+        const s = t + PH;
+        let theta;
+        const clips = layers.map(() => HIDE);
+        if (s < PASSES * T) {
+          const n = Math.floor(s / T);
+          theta = -A * Math.cos((Math.PI * s) / T);
+          const sd = sides(theta);
+          const lr = n % 2 === 0; // passage de gauche à droite
+          clips[n] = lr ? sd.left : sd.right;
+          if (n > 0) clips[n - 1] = lr ? sd.right : sd.left;
+        } else {
+          const tau = s - PASSES * T;
+          const fade = tau >= SETTLE_END ? 0 : 1 - Math.pow(tau / SETTLE_END, 6);
+          theta = -A * Math.exp(-1.5 * tau) * Math.cos((Math.PI * tau) / T) * fade;
+          clips[PASSES - 1] = FULL;
+        }
+        layers.forEach((el, i) => (el.style.clipPath = clips[i]));
+        gsap.set([arm, shadowArm], { rotation: -theta });
+      }
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(state, { t: 0 }, { t: 14, duration: 14, ease: "none", onUpdate: () => render(state.t) }, 0);
+
+      // Sortie : le pendule remonte, le nom laisse la place au logo officiel
+      tl.fromTo(["#p-rig", "#p-shadow-rig"], { y: 0 }, { y: -2300, duration: 0.65, ease: "power3.in" }, 10.2);
+      tl.fromTo("#p-header", { opacity: 1, y: 0 }, { opacity: 0, y: -24, duration: 0.4, ease: "power2.in" }, 10.2);
+      tl.fromTo(
+        "#p-logo",
+        { opacity: 0, scale: 0.9, y: 40 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "back.out(1.6)" },
+        10.85,
+      );
+      tl.fromTo("#p-layer-6", { y: 0 }, { y: 70, duration: 0.8, ease: "power3.inOut" }, 10.6);
+
+      render(0);
+      window.__timelines["pendule"] = tl;
+    })();
+  </script>
+</template>

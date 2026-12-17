@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #eceef2; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="14"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="pendule"
+        data-composition-id="pendule"
+        data-composition-src="compositions/pendule.html"
+        data-start="0"
+        data-duration="14"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Un souffle à chaque passage de la tige au centre -->
+      <audio id="sfx-w1" src="assets/sfx/whoosh.wav" data-start="0" data-duration="0.8" data-volume="0.55" data-track-index="2"></audio>
+      <audio id="sfx-w2" src="assets/sfx/whoosh.wav" data-start="1.21" data-duration="0.8" data-volume="0.6" data-track-index="2"></audio>
+      <audio id="sfx-w3" src="assets/sfx/whoosh.wav" data-start="2.61" data-duration="0.8" data-volume="0.6" data-track-index="2"></audio>
+      <audio id="sfx-w4" src="assets/sfx/whoosh.wav" data-start="4.01" data-duration="0.8" data-volume="0.6" data-track-index="2"></audio>
+      <audio id="sfx-w5" src="assets/sfx/whoosh.wav" data-start="5.41" data-duration="0.8" data-volume="0.6" data-track-index="2"></audio>
+      <audio id="sfx-w6" src="assets/sfx/whoosh.wav" data-start="6.81" data-duration="0.8" data-volume="0.65" data-track-index="2"></audio>
+      <audio id="sfx-w7" src="assets/sfx/whoosh.wav" data-start="8.21" data-duration="0.8" data-volume="0.3" data-track-index="2"></audio>
+      <audio id="sfx-w8" src="assets/sfx/whoosh.wav" data-start="10.1" data-duration="0.8" data-volume="0.5" data-track-index="2"></audio>
+      <audio id="sfx-thump" src="assets/sfx/thump.wav" data-start="10.9" data-duration="0.6" data-volume="0.9" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
