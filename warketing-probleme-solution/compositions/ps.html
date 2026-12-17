@@ -83,8 +83,6 @@
       justify-content: center;
     }
     .ps-tile img { width: 90px; height: auto; }
-    #ps-ghost-a { opacity: 0.16; }
-    #ps-ghost-b { opacity: 0.07; }
     #ps-shadow-rig { opacity: 0.2; filter: blur(12px); }
     #ps-shadow-rig .ps-rod, #ps-shadow-rig .ps-tile { background: #000; }
     #ps-shadow-rig .ps-arm { left: 566px; top: -478px; }
@@ -171,8 +169,6 @@
       <div id="ps-shadow-arm" class="ps-arm"><div class="ps-rod" id="ps-rod-shadow"></div><div class="ps-tile"></div></div>
     </div>
     <div id="ps-rig" class="ps-rig">
-      <div id="ps-ghost-b" class="ps-arm ps-ghost"><div class="ps-rod"></div></div>
-      <div id="ps-ghost-a" class="ps-arm ps-ghost"><div class="ps-rod"></div></div>
       <div id="ps-arm" class="ps-arm">
         <div class="ps-rod" id="ps-rod-main"></div>
         <div class="ps-tile" id="ps-tile-main"><img src="assets/logo-mark-white.png" alt="" /></div>
@@ -223,8 +219,6 @@
       const tagPb = document.getElementById("ps-tag-pb");
       const rig = document.getElementById("ps-rig");
       const arms = [document.getElementById("ps-arm"), document.getElementById("ps-shadow-arm")];
-      const ghostA = document.getElementById("ps-ghost-a");
-      const ghostB = document.getElementById("ps-ghost-b");
       const tiles = document.querySelectorAll("#ps-rig .ps-tile, #ps-shadow-rig .ps-tile");
       const HIDE = "polygon(0 0, 0 0, 0 0)";
       const FULL = "polygon(-50px -200px, 1130px -200px, 1130px 2100px, -50px 2100px)";
@@ -275,9 +269,6 @@
         gsap.set(tagPb, { x: rx + GAP, opacity: clamp01((850 - rx) / 70) });
 
         gsap.set(arms, { rotation: -theta });
-        // Traînée de la tige : visible seulement quand elle va vite
-        gsap.set(ghostA, { rotation: -thetaAt(s - 0.03) });
-        gsap.set(ghostB, { rotation: -thetaAt(s - 0.06) });
         // Le logo est articulé : il prolonge le mouvement quand la tige freine
         const h = 1 / 60;
         const acc = (thetaAt(s + h) - 2 * theta + thetaAt(s - h)) / (h * h);
