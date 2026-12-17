@@ -32,7 +32,6 @@
       left: 0;
       right: 0;
       top: 820px;
-      transform: translateY(-50%);
       text-align: center;
       font-weight: 800;
       font-size: 108px;
@@ -84,6 +83,8 @@
       justify-content: center;
     }
     .ps-tile img { width: 90px; height: auto; }
+    #ps-ghost-a { opacity: 0.16; }
+    #ps-ghost-b { opacity: 0.07; }
     #ps-shadow-rig { opacity: 0.2; filter: blur(12px); }
     #ps-shadow-rig .ps-rod, #ps-shadow-rig .ps-tile { background: #000; }
     #ps-shadow-rig .ps-arm { left: 566px; top: -478px; }
@@ -143,6 +144,7 @@
     data-layout-allow-overflow
     data-layout-allow-overlap
   >
+    <div id="ps-cam" class="ps-full">
     <div id="ps-bg-pb" class="ps-full"></div>
     <div id="ps-bg-so" class="ps-full"></div>
 
@@ -162,13 +164,15 @@
 
     <div id="ps-sig">
       <span class="ps-mask"><span class="ps-line" id="ps-sig1">ON FAIT BOUGER</span></span>
-      <span class="ps-mask"><span class="ps-line" id="ps-sig2"><span class="v">LES MARQUES</span><span id="ps-dot">.</span></span></span>
+      <span class="ps-mask"><span class="ps-line" id="ps-sig2"><span class="v">TA MARQUE</span><span id="ps-dot">.</span></span></span>
     </div>
 
     <div id="ps-shadow-rig" class="ps-rig">
       <div id="ps-shadow-arm" class="ps-arm"><div class="ps-rod" id="ps-rod-shadow"></div><div class="ps-tile"></div></div>
     </div>
     <div id="ps-rig" class="ps-rig">
+      <div id="ps-ghost-b" class="ps-arm ps-ghost"><div class="ps-rod"></div></div>
+      <div id="ps-ghost-a" class="ps-arm ps-ghost"><div class="ps-rod"></div></div>
       <div id="ps-arm" class="ps-arm">
         <div class="ps-rod" id="ps-rod-main"></div>
         <div class="ps-tile" id="ps-tile-main"><img src="assets/logo-mark-white.png" alt="" /></div>
@@ -180,30 +184,57 @@
       <img id="ps-card-logo" src="assets/logo-full-white.png" alt="Warketing Studio" />
     </div>
     </div>
+    </div>
   </div>
 
   <script>
     (function () {
       const W = 1080, H = 1920, PX = 540, PY = -500;
-      const T = 1.4;          // durée d'un passage
-      const S0 = 0.6 * T;     // la vidéo démarre pendant le premier passage
-      const A = 17.25;        // amplitude en degrés
-      const PASSES = 8;       // 4 problèmes, 4 solutions
-      const TAG_Y = 663;      // hauteur du centre des étiquettes
-      const GAP = 26;         // écart entre la tige et une étiquette
+      const A = 17.25;     // amplitude en degrés
+      // Durée de chaque passage : le rythme se resserre vers la fin
+      const DUR = [1.5, 1.5, 1.45, 1.45, 1.4, 1.4, 1.35, 1.35, 1.3];
+      const PASSES = 8;    // 4 problèmes, 4 solutions, puis un passage qui efface tout
+      const S0 = 0.8;      // la vidéo démarre pendant le premier passage
+      const TAG_Y = 663, GAP = 26;
+      const STARTS = [];
+      let total = 0;
+      DUR.forEach((d) => { STARTS.push(total); total += d; });
+
+      // Temps d'arrêt aux extrémités, accélération franche au centre
+      const smooth = (u) => u * u * (3 - 2 * u);
+      const phase = (u) => 0.45 * u + 0.55 * smooth(u);
+      function passAt(s) {
+        if (s <= 0) return { i: 0, u: 0 };
+        if (s >= total) return { i: DUR.length, u: 1 };
+        let i = 0;
+        while (i < DUR.length - 1 && s >= STARTS[i + 1]) i++;
+        return { i, u: (s - STARTS[i]) / DUR[i] };
+      }
+      function thetaAt(s) {
+        const { i, u } = passAt(s);
+        if (i >= DUR.length) return -A; // immobile au point haut gauche
+        return (i % 2 ? -1 : 1) * A * Math.cos(Math.PI * phase(u));
+      }
+
       const layers = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => document.getElementById("ps-l" + i));
+      const words = layers.map((l) => l.querySelector(".ps-word"));
       const bgSo = document.getElementById("ps-bg-so");
       const tagSo = document.getElementById("ps-tag-so");
       const tagPb = document.getElementById("ps-tag-pb");
       const rig = document.getElementById("ps-rig");
       const arms = [document.getElementById("ps-arm"), document.getElementById("ps-shadow-arm")];
+      const ghostA = document.getElementById("ps-ghost-a");
+      const ghostB = document.getElementById("ps-ghost-b");
+      const tiles = document.querySelectorAll("#ps-rig .ps-tile, #ps-shadow-rig .ps-tile");
       const HIDE = "polygon(0 0, 0 0, 0 0)";
       const FULL = "polygon(-50px -200px, 1130px -200px, 1130px 2100px, -50px 2100px)";
+      gsap.set(words, { yPercent: -50 });
+      gsap.set(tiles, { transformOrigin: "50% 0%" });
 
       // Côté gauche de la tige : la solution. Côté droit : le problème.
       function sides(theta, push, ry) {
         const k = Math.tan((theta * Math.PI) / 180);
-        const py = PY + ry; // le pivot remonte avec le pendule
+        const py = PY + ry;
         const x0 = PX + (0 - py) * k + push, x1 = PX + (H - py) * k + push;
         return {
           k,
@@ -211,55 +242,78 @@
           right: `polygon(${x0}px 0px, ${W + 400}px 0px, ${W + 400}px ${H}px, ${x1}px ${H}px)`,
         };
       }
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const outCubic = (u) => 1 - Math.pow(1 - u, 3);
 
       function render(t) {
         const s = t + S0;
-        const clips = layers.map(() => HIDE);
         const ry = gsap.getProperty(rig, "y") || 0;
-        // Passages pairs de droite à gauche, impairs de gauche à droite
-        const theta = A * Math.cos((Math.PI * Math.min(s, (PASSES + 1) * T)) / T);
+        const theta = thetaAt(s);
         const sd = sides(theta, 0, ry);
-        if (s < PASSES * T) {
-          const n = Math.floor(s / T);
-          // Le contenu n (0 = vide) est remplacé par le contenu n + 1
-          const rtl = n % 2 === 0;
-          clips[n] = rtl ? sd.right : sd.left;            // le nouveau mot
-          if (n > 0) clips[n - 1] = rtl ? sd.left : sd.right; // l'ancien
+        const { i: n, u } = passAt(s);
+        const clips = layers.map(() => HIDE);
+        const wx = words.map(() => 0), wsc = words.map(() => 1);
+        const rtl = n % 2 === 0;
+        const dir = rtl ? -1 : 1;
+        if (n < PASSES) {
+          clips[n] = rtl ? sd.right : sd.left;               // le mot qui arrive
+          if (n > 0) clips[n - 1] = rtl ? sd.left : sd.right; // le mot que la tige pousse
+          // Le mot qui arrive est entraîné par la tige puis se pose
+          wx[n] = dir * 44 * (1 - outCubic(u));
+          wsc[n] = n % 2 ? 0.94 + 0.06 * outCubic(u) : 1;
+          if (n > 0) wx[n - 1] = dir * 30 * u * u;
         } else if (t < CLEAR) {
-          // Dernier balayage : la tige efface le dernier mot, il ne reste rien
           clips[PASSES - 1] = sd.left;
+          wx[PASSES - 1] = -30 * Math.min(1, u * u);
         }
         layers.forEach((el, i) => (el.style.clipPath = clips[i]));
+        words.forEach((el, i) => gsap.set(el, { x: wx[i], scale: wsc[i] }));
         bgSo.style.clipPath = state.sweep >= 1 ? FULL : sides(theta, state.sweep * 1400, ry).left;
+
         const rx = PX + (TAG_Y - PY) * sd.k;
-        // Une étiquette s'efface avant de toucher le bord de l'écran
-        const clamp01 = (v) => Math.max(0, Math.min(1, v));
         gsap.set(tagSo, { x: rx - GAP, xPercent: -100, opacity: clamp01((rx - 230) / 70) });
         gsap.set(tagPb, { x: rx + GAP, opacity: clamp01((850 - rx) / 70) });
+
         gsap.set(arms, { rotation: -theta });
+        // Traînée de la tige : visible seulement quand elle va vite
+        gsap.set(ghostA, { rotation: -thetaAt(s - 0.03) });
+        gsap.set(ghostB, { rotation: -thetaAt(s - 0.06) });
+        // Le logo est articulé : il prolonge le mouvement quand la tige freine
+        const h = 1 / 60;
+        const acc = (thetaAt(s + h) - 2 * theta + thetaAt(s - h)) / (h * h);
+        gsap.set(tiles, { rotation: Math.max(-7, Math.min(7, acc * 0.05)) });
       }
 
       const state = { t: 0, sweep: 0 };
-      const END = PASSES * T - S0; // 10,36 s : fin du dernier passage, pendule à droite
-      const PULL = END + T;        // point haut à gauche : le pendule est tiré vers le haut
-      const CLEAR = END + 1.1;     // le dernier mot a disparu
+      const END = STARTS[PASSES] - S0;     // 10,6 s : le dernier mot est posé
+      const PULL = total - S0;             // 11,9 s : point haut gauche
+      const CLEAR = PULL;
       const tl = gsap.timeline({ paused: true, onUpdate: () => render(state.t) });
-      tl.fromTo(state, { t: 0 }, { t: 16, duration: 16, ease: "none" }, 0);
+      tl.fromTo(state, { t: 0 }, { t: 17, duration: 17, ease: "none" }, 0);
 
-      // Dernier balayage : la tige efface tout jusqu'au point haut à gauche
+      // Caméra : léger travelling avant pendant les balayages
+      tl.fromTo("#ps-cam", { scale: 1, transformOrigin: "50% 42%" }, { scale: 1.045, duration: END, ease: "sine.inOut" }, 0);
+      tl.fromTo("#ps-cam", { scale: 1.045 }, { scale: 1, duration: 1.1, ease: "power2.inOut", immediateRender: false }, PULL - 0.2);
+
+      // Dernier balayage : la tige efface tout jusqu'au point haut gauche
       tl.fromTo("#ps-tags", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power1.in" }, END);
-      tl.fromTo(state, { sweep: 0 }, { sweep: 1, duration: 0.6, ease: "power2.out" }, END);
-      tl.fromTo(["#ps-rig", "#ps-shadow-rig"], { y: 0 }, { y: -2400, duration: 0.6, ease: "power3.in" }, PULL);
+      tl.fromTo(state, { sweep: 0 }, { sweep: 1, duration: 0.7, ease: "power2.out" }, END);
+      // Anticipation : le pendule descend d'un cran avant d'être arraché vers le haut
+      tl.fromTo(["#ps-rig", "#ps-shadow-rig"], { y: 0 }, { y: 36, duration: 0.16, ease: "power2.out" }, PULL);
+      tl.fromTo(["#ps-rig", "#ps-shadow-rig"], { y: 36 }, { y: -2400, duration: 0.55, ease: "power3.in", immediateRender: false }, PULL + 0.16);
 
-      // Le logo tombe au centre de l'écran, rebondit vers le haut et se réduit
-      const DROP = PULL + 0.45;
+      // Le logo tombe au centre, rebondit vers le haut et se réduit
+      const DROP = PULL + 0.55;
       const HIT = DROP + 0.5;
-      const FALL_Y = 320;   // centre de la carte au milieu de l'écran (960 px)
+      const FALL_Y = 320;
       const BIG = 1.6;
       tl.fromTo("#ps-drop", { y: -1500, scale: BIG }, { y: FALL_Y, duration: 0.5, ease: "power2.in" }, DROP);
       tl.fromTo("#ps-card", { scaleX: 1, scaleY: 1, transformOrigin: "50% 100%" }, { scaleX: 1.12, scaleY: 0.86, duration: 0.07, ease: "power1.out", immediateRender: false }, HIT);
       tl.fromTo("#ps-card", { scaleX: 1.12, scaleY: 0.86 }, { scaleX: 1, scaleY: 1, duration: 0.45, ease: "elastic.out(1, 0.5)", immediateRender: false }, HIT + 0.07);
       tl.fromTo("#ps-drop", { y: FALL_Y, scale: BIG }, { y: 0, scale: 1, duration: 0.8, ease: "back.out(1.5)", immediateRender: false }, HIT + 0.05);
+      // Impact : la caméra encaisse le choc
+      tl.fromTo("#ps-cam", { y: 0 }, { y: 12, duration: 0.05, ease: "power2.out", immediateRender: false }, HIT);
+      tl.fromTo("#ps-cam", { y: 12 }, { y: 0, duration: 0.4, ease: "elastic.out(1, 0.35)", immediateRender: false }, HIT + 0.05);
 
       // La phrase sort sous le logo au moment du rebond
       tl.fromTo("#ps-sig1", { yPercent: 160, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: "power4.out" }, HIT + 0.1);
