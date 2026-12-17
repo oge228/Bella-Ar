@@ -7,41 +7,35 @@
       font-family: "Poppins", sans-serif;
       --ink: #121216;
       --violet: #5d4cf4;
-      --pink: #f2509b;
-      --grey: #8a8c97;
+      --pink: #e94d96;
     }
-    /* Deux mondes : le gris du problème, la lumière de la solution */
-    .ps-full { position: absolute; inset: 0; }
-    #ps-bg-pb {
+    /* Un seul fond, comme la référence */
+    #ps-bg {
+      position: absolute;
+      inset: 0;
       background:
-        radial-gradient(900px 800px at 50% 45%, #e0e1e6 0%, rgba(224, 225, 230, 0) 70%),
-        #cfd0d7;
+        radial-gradient(1100px 900px at 50% 46%, #f8f9fb 0%, rgba(248, 249, 251, 0) 70%),
+        radial-gradient(700px 600px at 100% 100%, rgba(150, 135, 255, 0.12) 0%, rgba(150, 135, 255, 0) 70%),
+        #eaecf1;
     }
-    #ps-bg-so {
-      background:
-        radial-gradient(1000px 900px at 50% 44%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
-        radial-gradient(800px 700px at 15% 30%, rgba(122, 105, 255, 0.18) 0%, rgba(122, 105, 255, 0) 70%),
-        #f1f1f6;
-      clip-path: polygon(0 0, 0 0, 0 0);
-    }
-
 
     .ps-layer { position: absolute; inset: 0; clip-path: polygon(0 0, 0 0, 0 0); }
     .ps-word {
       position: absolute;
       left: 0;
       right: 0;
-      top: 820px;
+      top: 955px;
       text-align: center;
       font-weight: 800;
-      font-size: 108px;
+      font-size: 90px;
       line-height: 1;
       letter-spacing: -0.01em;
       white-space: nowrap;
     }
+    /* Le problème est terne et plat, la solution a du relief et de la couleur */
     .ps-pb {
-      color: var(--grey);
-      text-shadow: 0 2px 0 rgba(18, 18, 22, 0.04), 5px 8px 10px rgba(18, 18, 22, 0.1);
+      color: #9a9ca6;
+      text-shadow: 0 2px 0 rgba(18, 18, 22, 0.03), 3px 5px 8px rgba(18, 18, 22, 0.07);
     }
     .ps-so {
       color: var(--violet);
@@ -49,46 +43,41 @@
         16px 24px 28px rgba(18, 18, 22, 0.12);
     }
 
-    /* Étiquettes accrochées à la tige */
-    .ps-tag {
+    #ps-tagline {
       position: absolute;
-      top: 640px;
-      height: 46px;
-      padding: 0 20px;
-      border-radius: 23px;
-      display: flex;
-      align-items: center;
+      left: 0;
+      right: 0;
+      top: 1540px;
+      text-align: center;
       font-weight: 700;
-      font-size: 21px;
-      letter-spacing: 0.14em;
-      white-space: nowrap;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
     }
-    #ps-tag-pb { left: 0; background: rgba(18, 18, 22, 0.08); color: #5e606b; }
-    #ps-tag-so { left: 0; background: var(--violet); color: #fff; box-shadow: 6px 10px 18px rgba(93, 76, 244, 0.3); }
 
-    /* Pendule : pivot hors cadre en (540, -500) */
+    /* Pendule : pivot juste au-dessus du cadre, comme la référence */
     .ps-rig { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    .ps-arm { position: absolute; left: 540px; top: -500px; width: 0; height: 0; }
-    .ps-rod { position: absolute; left: -8px; top: 0; width: 16px; height: 1556px; border-radius: 8px; background: #17171c; }
+    .ps-arm { position: absolute; left: 540px; top: -40px; width: 0; height: 0; }
+    .ps-rod { position: absolute; left: -8px; top: 0; width: 16px; height: 1310px; border-radius: 8px; background: #17171c; }
     .ps-tile {
       position: absolute;
-      left: -84px;
-      top: 1548px;
-      width: 168px;
-      height: 168px;
-      border-radius: 40px;
+      left: -92px;
+      top: 1300px;
+      width: 184px;
+      height: 184px;
+      border-radius: 44px;
       background: linear-gradient(160deg, #26262d 0%, #0d0d10 100%);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .ps-tile img { width: 90px; height: auto; }
+    .ps-tile img { width: 98px; height: auto; }
     #ps-shadow-rig { opacity: 0.2; filter: blur(12px); }
     #ps-shadow-rig .ps-rod, #ps-shadow-rig .ps-tile { background: #000; }
-    #ps-shadow-rig .ps-arm { left: 566px; top: -478px; }
+    #ps-shadow-rig .ps-arm { left: 562px; top: -22px; }
 
     /* Signature finale */
-    #ps-drop { position: absolute; left: 400px; top: 500px; width: 280px; height: 280px; }
+    #ps-drop { position: absolute; left: 400px; top: 520px; width: 280px; height: 280px; }
     #ps-card {
       position: absolute;
       left: 0;
@@ -98,9 +87,6 @@
       border-radius: 64px;
       background: linear-gradient(160deg, #26262d 0%, #0d0d10 100%);
       box-shadow: 18px 26px 40px rgba(18, 18, 22, 0.22), 4px 6px 10px rgba(18, 18, 22, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     #ps-card img { position: absolute; left: 50%; top: 50%; }
     #ps-card-logo { width: 170px; margin: -59px 0 0 -85px; }
@@ -108,7 +94,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: 830px;
+      top: 850px;
       text-align: center;
       font-weight: 800;
       font-size: 92px;
@@ -137,28 +123,24 @@
       {"id":"p3","type":"string","label":"Problème 3","default":"CONFUSION"},
       {"id":"s3","type":"string","label":"Solution 3","default":"STRATÉGIE"},
       {"id":"p4","type":"string","label":"Problème 4","default":"ORDINAIRE"},
-      {"id":"s4","type":"string","label":"Solution 4","default":"IMPACT"}
+      {"id":"s4","type":"string","label":"Solution 4","default":"IMPACT"},
+      {"id":"tagline","type":"string","label":"Ligne basse","default":"COMMUNICATION • MARKETING DIGITAL"}
     ]'
     data-layout-allow-overflow
     data-layout-allow-overlap
   >
-    <div id="ps-cam" class="ps-full">
-    <div id="ps-bg-pb" class="ps-full"></div>
-    <div id="ps-bg-so" class="ps-full"></div>
+    <div id="ps-bg"></div>
 
-    <div id="ps-l1" class="ps-layer"><div class="ps-word ps-pb" data-var-text="p1">INVISIBLE</div></div>
-    <div id="ps-l2" class="ps-layer"><div class="ps-word ps-so" data-var-text="s1">VISIBILITÉ</div></div>
-    <div id="ps-l3" class="ps-layer"><div class="ps-word ps-pb" data-var-text="p2">STAGNATION</div></div>
-    <div id="ps-l4" class="ps-layer"><div class="ps-word ps-so" data-var-text="s2">CROISSANCE</div></div>
-    <div id="ps-l5" class="ps-layer"><div class="ps-word ps-pb" data-var-text="p3">CONFUSION</div></div>
-    <div id="ps-l6" class="ps-layer"><div class="ps-word ps-so" data-var-text="s3">STRATÉGIE</div></div>
-    <div id="ps-l7" class="ps-layer"><div class="ps-word ps-pb" data-var-text="p4">ORDINAIRE</div></div>
-    <div id="ps-l8" class="ps-layer"><div id="ps-last" class="ps-word ps-so" data-var-text="s4">IMPACT</div></div>
+    <div id="ps-l0" class="ps-layer"><div class="ps-word ps-pb" data-var-text="p1">INVISIBLE</div></div>
+    <div id="ps-l1" class="ps-layer"><div class="ps-word ps-so" data-var-text="s1">VISIBILITÉ</div></div>
+    <div id="ps-l2" class="ps-layer"><div class="ps-word ps-pb" data-var-text="p2">STAGNATION</div></div>
+    <div id="ps-l3" class="ps-layer"><div class="ps-word ps-so" data-var-text="s2">CROISSANCE</div></div>
+    <div id="ps-l4" class="ps-layer"><div class="ps-word ps-pb" data-var-text="p3">CONFUSION</div></div>
+    <div id="ps-l5" class="ps-layer"><div class="ps-word ps-so" data-var-text="s3">STRATÉGIE</div></div>
+    <div id="ps-l6" class="ps-layer"><div class="ps-word ps-pb" data-var-text="p4">ORDINAIRE</div></div>
+    <div id="ps-l7" class="ps-layer"><div class="ps-word ps-so" data-var-text="s4">IMPACT</div></div>
 
-    <div id="ps-tags">
-      <div id="ps-tag-so" class="ps-tag">SOLUTION</div>
-      <div id="ps-tag-pb" class="ps-tag">PROBLÈME</div>
-    </div>
+    <div id="ps-tagline" data-var-text="tagline">COMMUNICATION • MARKETING DIGITAL</div>
 
     <div id="ps-sig">
       <span class="ps-mask"><span class="ps-line" id="ps-sig1">ON FAIT BOUGER</span></span>
@@ -166,145 +148,76 @@
     </div>
 
     <div id="ps-shadow-rig" class="ps-rig">
-      <div id="ps-shadow-arm" class="ps-arm"><div class="ps-rod" id="ps-rod-shadow"></div><div class="ps-tile"></div></div>
+      <div id="ps-shadow-arm" class="ps-arm"><div class="ps-rod"></div><div class="ps-tile"></div></div>
     </div>
     <div id="ps-rig" class="ps-rig">
       <div id="ps-arm" class="ps-arm">
-        <div class="ps-rod" id="ps-rod-main"></div>
-        <div class="ps-tile" id="ps-tile-main"><img src="assets/logo-mark-white.png" alt="" /></div>
+        <div class="ps-rod"></div>
+        <div class="ps-tile"><img src="assets/logo-mark-white.png" alt="" /></div>
       </div>
     </div>
 
     <div id="ps-drop">
-    <div id="ps-card">
-      <img id="ps-card-logo" src="assets/logo-full-white.png" alt="Warketing Studio" />
-    </div>
-    </div>
+      <div id="ps-card"><img id="ps-card-logo" src="assets/logo-full-white.png" alt="Warketing Studio" /></div>
     </div>
   </div>
 
   <script>
     (function () {
-      const W = 1080, H = 1920, PX = 540, PY = -500;
-      const A = 17.25;     // amplitude en degrés
-      // Durée de chaque passage : le rythme se resserre vers la fin
-      const DUR = [1.5, 1.5, 1.45, 1.45, 1.4, 1.4, 1.35, 1.35, 1.3];
-      const PASSES = 8;    // 4 problèmes, 4 solutions, puis un passage qui efface tout
-      const S0 = 0.8;      // la vidéo démarre pendant le premier passage
-      const TAG_Y = 663, GAP = 26;
-      const STARTS = [];
-      let total = 0;
-      DUR.forEach((d) => { STARTS.push(total); total += d; });
-
-      // Temps d'arrêt aux extrémités, accélération franche au centre
-      const smooth = (u) => u * u * (3 - 2 * u);
-      const phase = (u) => 0.45 * u + 0.55 * smooth(u);
-      function passAt(s) {
-        if (s <= 0) return { i: 0, u: 0 };
-        if (s >= total) return { i: DUR.length, u: 1 };
-        let i = 0;
-        while (i < DUR.length - 1 && s >= STARTS[i + 1]) i++;
-        return { i, u: (s - STARTS[i]) / DUR[i] };
-      }
-      function thetaAt(s) {
-        const { i, u } = passAt(s);
-        if (i >= DUR.length) return -A; // immobile au point haut gauche
-        return (i % 2 ? -1 : 1) * A * Math.cos(Math.PI * phase(u));
-      }
-
-      const layers = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => document.getElementById("ps-l" + i));
-      const words = layers.map((l) => l.querySelector(".ps-word"));
-      const bgSo = document.getElementById("ps-bg-so");
-      const tagSo = document.getElementById("ps-tag-so");
-      const tagPb = document.getElementById("ps-tag-pb");
+      const W = 1080, H = 1920, PX = 540, PY = -40;
+      const T = 1.35;          // durée d'un passage
+      const S0 = 0.15 * T;     // la vidéo s'ouvre alors que la tige arrive sur le premier mot
+      const A = 18;            // amplitude en degrés
+      const PASSES = 8;        // 7 changements de mot, puis un passage qui efface tout
+      const layers = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => document.getElementById("ps-l" + i));
       const rig = document.getElementById("ps-rig");
       const arms = [document.getElementById("ps-arm"), document.getElementById("ps-shadow-arm")];
-      const tiles = document.querySelectorAll("#ps-rig .ps-tile, #ps-shadow-rig .ps-tile");
+      const words = document.querySelectorAll(".ps-word");
       const HIDE = "polygon(0 0, 0 0, 0 0)";
       const FULL = "polygon(-50px -200px, 1130px -200px, 1130px 2100px, -50px 2100px)";
       gsap.set(words, { yPercent: -50 });
-      gsap.set(tiles, { transformOrigin: "50% 0%" });
 
-      // Côté gauche de la tige : la solution. Côté droit : le problème.
-      function sides(theta, push, ry) {
+      function sides(theta) {
         const k = Math.tan((theta * Math.PI) / 180);
-        const py = PY + ry;
-        const x0 = PX + (0 - py) * k + push, x1 = PX + (H - py) * k + push;
+        const x0 = PX + (0 - PY) * k, x1 = PX + (H - PY) * k;
         return {
-          k,
           left: `polygon(-400px 0px, ${x0}px 0px, ${x1}px ${H}px, -400px ${H}px)`,
           right: `polygon(${x0}px 0px, ${W + 400}px 0px, ${W + 400}px ${H}px, ${x1}px ${H}px)`,
         };
       }
-      const clamp01 = (v) => Math.max(0, Math.min(1, v));
-      const outCubic = (u) => 1 - Math.pow(1 - u, 3);
 
       function render(t) {
-        const s = t + S0;
-        const ry = gsap.getProperty(rig, "y") || 0;
-        const theta = thetaAt(s);
-        const sd = sides(theta, 0, ry);
-        const { i: n, u } = passAt(s);
+        const s = Math.min(t + S0, PASSES * T); // s'arrête au point haut gauche
+        const theta = -A * Math.cos((Math.PI * s) / T);
         const clips = layers.map(() => HIDE);
-        const wx = words.map(() => 0), wsc = words.map(() => 1);
-        const rtl = n % 2 === 0;
-        const dir = rtl ? -1 : 1;
-        if (n < PASSES) {
-          clips[n] = rtl ? sd.right : sd.left;               // le mot qui arrive
-          if (n > 0) clips[n - 1] = rtl ? sd.left : sd.right; // le mot que la tige pousse
-          // Le mot qui arrive est entraîné par la tige puis se pose
-          wx[n] = dir * 44 * (1 - outCubic(u));
-          wsc[n] = n % 2 ? 0.94 + 0.06 * outCubic(u) : 1;
-          if (n > 0) wx[n - 1] = dir * 30 * u * u;
-        } else if (t < CLEAR) {
-          clips[PASSES - 1] = sd.left;
-          wx[PASSES - 1] = -30 * Math.min(1, u * u);
+        if (t + S0 < PASSES * T) {
+          const n = Math.floor(s / T);
+          const sd = sides(theta);
+          const lr = n % 2 === 0; // gauche → droite : le nouveau mot apparaît derrière la tige
+          clips[n] = lr ? sd.right : sd.left;
+          if (n + 1 < layers.length) clips[n + 1] = lr ? sd.left : sd.right;
         }
         layers.forEach((el, i) => (el.style.clipPath = clips[i]));
-        words.forEach((el, i) => gsap.set(el, { x: wx[i], scale: wsc[i] }));
-        bgSo.style.clipPath = state.sweep >= 1 ? FULL : sides(theta, state.sweep * 1400, ry).left;
-
-        const rx = PX + (TAG_Y - PY) * sd.k;
-        gsap.set(tagSo, { x: rx - GAP, xPercent: -100, opacity: clamp01((rx - 230) / 70) });
-        gsap.set(tagPb, { x: rx + GAP, opacity: clamp01((850 - rx) / 70) });
-
         gsap.set(arms, { rotation: -theta });
-        // Le logo est articulé : il prolonge le mouvement quand la tige freine
-        const h = 1 / 60;
-        const acc = (thetaAt(s + h) - 2 * theta + thetaAt(s - h)) / (h * h);
-        gsap.set(tiles, { rotation: Math.max(-7, Math.min(7, acc * 0.05)) });
       }
 
-      const state = { t: 0, sweep: 0 };
-      const END = STARTS[PASSES] - S0;     // 10,6 s : le dernier mot est posé
-      const PULL = total - S0;             // 11,9 s : point haut gauche
-      const CLEAR = PULL;
+      const state = { t: 0 };
+      const PULL = PASSES * T - S0; // pendule immobile au point haut gauche
       const tl = gsap.timeline({ paused: true, onUpdate: () => render(state.t) });
-      tl.fromTo(state, { t: 0 }, { t: 17, duration: 17, ease: "none" }, 0);
+      tl.fromTo(state, { t: 0 }, { t: 15, duration: 15, ease: "none" }, 0);
 
-      // Caméra : léger travelling avant pendant les balayages
-      tl.fromTo("#ps-cam", { scale: 1, transformOrigin: "50% 42%" }, { scale: 1.045, duration: END, ease: "sine.inOut" }, 0);
-      tl.fromTo("#ps-cam", { scale: 1.045 }, { scale: 1, duration: 1.1, ease: "power2.inOut", immediateRender: false }, PULL - 0.2);
-
-      // Dernier balayage : la tige efface tout jusqu'au point haut gauche
-      tl.fromTo("#ps-tags", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power1.in" }, END);
-      tl.fromTo(state, { sweep: 0 }, { sweep: 1, duration: 0.7, ease: "power2.out" }, END);
-      // Anticipation : le pendule descend d'un cran avant d'être arraché vers le haut
-      tl.fromTo(["#ps-rig", "#ps-shadow-rig"], { y: 0 }, { y: 36, duration: 0.16, ease: "power2.out" }, PULL);
-      tl.fromTo(["#ps-rig", "#ps-shadow-rig"], { y: 36 }, { y: -2400, duration: 0.55, ease: "power3.in", immediateRender: false }, PULL + 0.16);
+      // Le pendule est tiré vers le haut
+      tl.fromTo(["#ps-rig", "#ps-shadow-rig"], { y: 0 }, { y: -2000, duration: 0.6, ease: "power3.in" }, PULL + 0.05);
 
       // Le logo tombe au centre, rebondit vers le haut et se réduit
-      const DROP = PULL + 0.55;
+      const DROP = PULL + 0.5;
       const HIT = DROP + 0.5;
-      const FALL_Y = 320;
+      const FALL_Y = 300;
       const BIG = 1.6;
       tl.fromTo("#ps-drop", { y: -1500, scale: BIG }, { y: FALL_Y, duration: 0.5, ease: "power2.in" }, DROP);
       tl.fromTo("#ps-card", { scaleX: 1, scaleY: 1, transformOrigin: "50% 100%" }, { scaleX: 1.12, scaleY: 0.86, duration: 0.07, ease: "power1.out", immediateRender: false }, HIT);
       tl.fromTo("#ps-card", { scaleX: 1.12, scaleY: 0.86 }, { scaleX: 1, scaleY: 1, duration: 0.45, ease: "elastic.out(1, 0.5)", immediateRender: false }, HIT + 0.07);
       tl.fromTo("#ps-drop", { y: FALL_Y, scale: BIG }, { y: 0, scale: 1, duration: 0.8, ease: "back.out(1.5)", immediateRender: false }, HIT + 0.05);
-      // Impact : la caméra encaisse le choc
-      tl.fromTo("#ps-cam", { y: 0 }, { y: 12, duration: 0.05, ease: "power2.out", immediateRender: false }, HIT);
-      tl.fromTo("#ps-cam", { y: 12 }, { y: 0, duration: 0.4, ease: "elastic.out(1, 0.35)", immediateRender: false }, HIT + 0.05);
 
       // La phrase sort sous le logo au moment du rebond
       tl.fromTo("#ps-sig1", { yPercent: 160, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: "power4.out" }, HIT + 0.1);
