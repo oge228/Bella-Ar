@@ -29,14 +29,14 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: 470px;
+      top: 1286px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 18px;
     }
-    #ps-header img { height: 34px; width: auto; }
-    #ps-brand { font-weight: 700; font-size: 30px; letter-spacing: 0.22em; color: var(--ink); }
+    #ps-header img { height: 28px; width: auto; }
+    #ps-brand { font-weight: 700; font-size: 25px; letter-spacing: 0.24em; color: var(--ink); }
 
     .ps-layer { position: absolute; inset: 0; clip-path: polygon(0 0, 0 0, 0 0); }
     .ps-word {
@@ -252,8 +252,10 @@
         layers.forEach((el, i) => (el.style.clipPath = clips[i]));
         bgSo.style.clipPath = sides(theta, state.sweep * 1200).left;
         const rx = PX + (TAG_Y - PY) * sd.k;
-        gsap.set(tagSo, { x: rx - GAP, xPercent: -100 });
-        gsap.set(tagPb, { x: rx + GAP });
+        // Une étiquette s'efface avant de toucher le bord de l'écran
+        const clamp01 = (v) => Math.max(0, Math.min(1, v));
+        gsap.set(tagSo, { x: rx - GAP, xPercent: -100, opacity: clamp01((rx - 230) / 70) });
+        gsap.set(tagPb, { x: rx + GAP, opacity: clamp01((850 - rx) / 70) });
         gsap.set(arms, { rotation: -theta });
       }
 
