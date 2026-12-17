@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warketing Studio pendule</title>
+<meta name="claude:search" content="Lecteur de la vidéo motion design verticale 9:16 de Warketing Studio. Un pendule portant le logo balaie l'écran et remplace cinq mots avant la signature WE MAKE BRANDS MOVE. La vidéo se lit en boucle dans un cadre de téléphone sur fond sombre.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#121216;color:#eceef2;font:16px/1.5 Poppins,system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px}
+main{display:grid;justify-items:center;gap:18px;width:100%}
+h1{margin:0;font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.1;text-align:center}
+h1 span{color:#f2509b}
+.phone{width:min(380px,100%,calc((100vh - 190px) * 9 / 16));aspect-ratio:9/16;border-radius:34px;padding:10px;background:#26262d;box-shadow:0 30px 80px rgba(93,76,244,.35)}
+video{width:100%;height:100%;border-radius:26px;display:block;background:#eceef2;object-fit:cover}
+p{margin:0;color:#a6a6b2;font-size:14px;text-align:center}
+button{font:600 15px Poppins,sans-serif;color:#fff;background:#5d4cf4;border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid #f2509b;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Warketing Studio, le pendule<span>.</span></h1>
+  <div class="phone"><video id="v" src="video.mp4" poster="poster.jpg" autoplay muted loop playsinline controls></video></div>
+  <button id="snd" type="button">Activer le son</button>
+  <p>Format 9:16 · 1080×1920 · 14 secondes · lecture en boucle</p>
+</main>
+<script>
+{const v=document.getElementById('v'),b=document.getElementById('snd');
+b.addEventListener('click',async()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;try{await v.play()}catch(e){}}b.textContent=v.muted?'Activer le son':'Couper le son'});
+v.addEventListener('volumechange',()=>{b.textContent=v.muted?'Activer le son':'Couper le son'});}
+</script>
+</body>
+</html>
