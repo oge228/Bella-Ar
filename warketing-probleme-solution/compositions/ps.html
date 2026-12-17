@@ -43,6 +43,20 @@
         16px 24px 28px rgba(18, 18, 22, 0.12);
     }
 
+    /* Signature discrète en haut, comme la référence */
+    #ps-header {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 545px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    #ps-header img { height: 30px; width: auto; }
+    #ps-brand { font-weight: 700; font-size: 24px; letter-spacing: 0.2em; color: var(--ink); }
+
     #ps-tagline {
       position: absolute;
       left: 0;
@@ -131,6 +145,11 @@
   >
     <div id="ps-bg"></div>
 
+    <div id="ps-header">
+      <img src="assets/logo-mark-black.png" alt="" />
+      <span id="ps-brand">WARKETING STUDIO</span>
+    </div>
+
     <div id="ps-l0" class="ps-layer"><div class="ps-word ps-pb" data-var-text="p1">INVISIBLE</div></div>
     <div id="ps-l1" class="ps-layer"><div class="ps-word ps-so" data-var-text="s1">VISIBILITÉ</div></div>
     <div id="ps-l2" class="ps-layer"><div class="ps-word ps-pb" data-var-text="p2">STAGNATION</div></div>
@@ -186,12 +205,21 @@
         };
       }
 
+      // Au dernier passage, la tige ne freine plus : elle file et sort par la gauche
+      const EXIT_S = (PASSES - 0.5) * T;
+      const V = (A * Math.PI) / T;  // vitesse au centre, en degrés par seconde
+      function thetaAt(s) {
+        if (s < EXIT_S) return -A * Math.cos((Math.PI * s) / T);
+        const k = s - EXIT_S;
+        return Math.max(-115, -(V * k + 260 * k * k));
+      }
+
       function render(t) {
-        const s = Math.min(t + S0, PASSES * T); // s'arrête au point haut gauche
-        const theta = -A * Math.cos((Math.PI * s) / T);
+        const s = t + S0;
+        const theta = thetaAt(s);
         const clips = layers.map(() => HIDE);
-        if (t + S0 < PASSES * T) {
-          const n = Math.floor(s / T);
+        if (theta > -70 && s < PASSES * T + 1) {
+          const n = Math.min(Math.floor(s / T), PASSES - 1);
           const sd = sides(theta);
           const lr = n % 2 === 0; // gauche → droite : le nouveau mot apparaît derrière la tige
           clips[n] = lr ? sd.right : sd.left;
@@ -202,15 +230,12 @@
       }
 
       const state = { t: 0 };
-      const PULL = PASSES * T - S0; // pendule immobile au point haut gauche
+      const EXIT = EXIT_S - S0;     // 9,9 s : la tige efface le dernier mot et quitte l'écran
       const tl = gsap.timeline({ paused: true, onUpdate: () => render(state.t) });
-      tl.fromTo(state, { t: 0 }, { t: 15, duration: 15, ease: "none" }, 0);
-
-      // Le pendule est tiré vers le haut
-      tl.fromTo(["#ps-rig", "#ps-shadow-rig"], { y: 0 }, { y: -2000, duration: 0.6, ease: "power3.in" }, PULL + 0.05);
+      tl.fromTo(state, { t: 0 }, { t: 14, duration: 14, ease: "none" }, 0);
 
       // Le logo tombe au centre, rebondit vers le haut et se réduit
-      const DROP = PULL + 0.5;
+      const DROP = EXIT + 0.1;    // le logo tombe pendant que le pendule s'en va
       const HIT = DROP + 0.5;
       const FALL_Y = 300;
       const BIG = 1.6;
@@ -218,6 +243,8 @@
       tl.fromTo("#ps-card", { scaleX: 1, scaleY: 1, transformOrigin: "50% 100%" }, { scaleX: 1.12, scaleY: 0.86, duration: 0.07, ease: "power1.out", immediateRender: false }, HIT);
       tl.fromTo("#ps-card", { scaleX: 1.12, scaleY: 0.86 }, { scaleX: 1, scaleY: 1, duration: 0.45, ease: "elastic.out(1, 0.5)", immediateRender: false }, HIT + 0.07);
       tl.fromTo("#ps-drop", { y: FALL_Y, scale: BIG }, { y: 0, scale: 1, duration: 0.8, ease: "back.out(1.5)", immediateRender: false }, HIT + 0.05);
+
+      tl.fromTo("#ps-header", { opacity: 1, y: 0 }, { opacity: 0, y: -20, duration: 0.35, ease: "power2.in" }, DROP);
 
       // La phrase sort sous le logo au moment du rebond
       tl.fromTo("#ps-sig1", { yPercent: 160, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: "power4.out" }, HIT + 0.1);
